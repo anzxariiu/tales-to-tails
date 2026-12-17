@@ -88,7 +88,8 @@ body{margin:0;background:var(--bg) radial-gradient(120% 90% at 30% 20%,#1b1b1d 0
 {
 // U: size of the book's units (?k=2 for a larger layout; off by default)
 const U=(()=>{const q=+new URLSearchParams(location.search).get('k');if(q>0)return q;
-  return 1})();
+  if(!/^((?!chrome|chromium|android|crios|fxios|edg).)*safari/i.test(navigator.userAgent))return 1;
+  return Math.min(innerWidth*.96/612,(innerHeight-30)*.94/360)>=1.6?2:1})();   // desktop Safari: larger layout so the art stays sharp
 const PW=306*U,PH=360*U,T=1.2*U;
 if(U>1){const st=document.createElement('style');st.textContent=`.st{height:${PH}px!important}.pn{width:${PW}px!important;height:${PH}px!important}
 #book{transform-origin:${-PW/2}px ${PH/2}px!important}#persp{perspective:${2600*U}px!important}
@@ -202,7 +203,7 @@ function setCol(i,v){const o=cols[i];if(o==v)return;cols[i]=v;if(open)focus=true
   else{if(o==2)tween(U,180,1000,0,sine,0);if(v==0)tween(D,180,1000,o==2?600:0,sine,0)}}
 async function openAcc(){if(open)return;open=true;si=0;focus=false;seenW=false;busy++;frame();updIcon();
   ZIG.forEach((k,j)=>tween(k,0,1200,j*230,sine,0));await wait(1200+5*230);busy--;
-  if(!hinted){hinted=true;await wait(250);const pk=open&&cols[1]==0&&!act.has('D2');if(pk)tween('D2',150,520,0,sine,0);
+  if(!hinted){hinted=true;await wait(250);const pk=open&&cols[1]==0&&!act.has('D2');if(pk)tween('D2',163,480,0,sine,0);
     await wait(600);if(pk&&cols[1]==0)tween('D2',180,650,0,sine,0);if(open){nx.classList.remove('hint');void nx.offsetWidth;nx.classList.add('hint')}}}
 let hinted=false;
 async function closeAcc(direct){if(!open)return;busy++;let t=0,end=0;const FD=820,ST=140;
