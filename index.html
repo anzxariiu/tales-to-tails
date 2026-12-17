@@ -44,8 +44,12 @@ body{margin:0;background:var(--bg) radial-gradient(120% 90% at 30% 20%,#1b1b1d 0
 .f.b{transform:rotateY(180deg)}.f.bx{transform:rotateX(180deg)}
 </style>
 <style>
-#zi{position:fixed;right:22px;bottom:20px;width:40px;height:40px;display:grid;place-items:center;cursor:zoom-in;opacity:0;pointer-events:none;transition:opacity .3s;z-index:6}
+#zi{position:fixed;right:66px;bottom:20px;width:40px;height:40px;display:grid;place-items:center;cursor:zoom-in;opacity:0;pointer-events:none;transition:opacity .3s;z-index:6}
 #zi.on{opacity:.55;pointer-events:auto}#zi:hover{opacity:.95}
+#nx{position:fixed;right:22px;bottom:20px;width:40px;height:40px;display:grid;place-items:center;cursor:pointer;opacity:0;pointer-events:none;transition:opacity .4s;z-index:6}
+#nx.on{opacity:.5;pointer-events:auto}#nx:hover{opacity:.95}
+#nx svg{width:14px;height:24px;stroke:var(--ink);stroke-width:1.3;fill:none}
+#nx.hint{animation:nxh 1.5s ease-in-out 2}@keyframes nxh{50%{opacity:1;transform:translateX(5px)}}
 #zi svg,#zx svg{width:22px;height:22px;stroke:var(--ink);stroke-width:1.3;fill:none}
 #ex{position:fixed;inset:0;z-index:8;background:#0c0c0d;opacity:0;pointer-events:none;transition:opacity .7s;overflow:hidden;touch-action:none;cursor:zoom-in}
 #ex.on{opacity:1;pointer-events:auto}#ex.max{cursor:zoom-out}#ex.drag{cursor:grabbing}
@@ -54,10 +58,11 @@ body{margin:0;background:var(--bg) radial-gradient(120% 90% at 30% 20%,#1b1b1d 0
 #zx{position:fixed;right:18px;top:16px;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;cursor:pointer;background:rgba(20,20,21,.28);opacity:.7;z-index:9;transition:opacity .2s,background .2s}#zx:hover{opacity:1;background:rgba(20,20,21,.5)}
 #zx svg{width:16px;height:16px;stroke:#f3f2ef;stroke-width:1.2}
 </style>
+<div id="nx" aria-label="next"><svg viewBox="0 0 20 34"><path d="M5 4 15 17 5 30"/></svg></div>
 <div id="zi" aria-label="explore"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg></div>
 <div id="ex"><img id="exi" src="img/wim.jpg" alt="" draggable="false"><div id="zx" aria-label="close"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></svg></div></div>
-<style>#cr{position:fixed;left:0;right:0;bottom:14px;text-align:center;font:11px/1 system-ui,sans-serif;letter-spacing:.04em;color:var(--ink);opacity:.32;pointer-events:none;z-index:4}</style>
-<div id="cr">cryrynryn 2026</div>
+<style>#cr{position:fixed;left:0;right:0;bottom:14px;text-align:center;font:11px/1 system-ui,sans-serif;letter-spacing:.04em;color:var(--ink);opacity:.22;pointer-events:none;z-index:4}</style>
+<div id="cr">tales to tails 2026</div>
 <style>
 #rot{position:fixed;left:50%;bottom:64px;width:56px;height:56px;margin-left:-28px;display:grid;place-items:center;opacity:0;pointer-events:none;transition:opacity .6s;z-index:6}
 #rot.on{opacity:.6}
@@ -68,9 +73,10 @@ body{margin:0;background:var(--bg) radial-gradient(120% 90% at 30% 20%,#1b1b1d 0
 <style>
 .glow{position:absolute;left:69.8%;top:29%;width:23.8%;height:13.6%;opacity:0;pointer-events:none;cursor:pointer;transition:opacity .9s}
 .glow.on{opacity:1;pointer-events:auto}
-.glow::before{content:"";position:absolute;inset:-55% -30%;border-radius:50%;background:radial-gradient(closest-side,rgba(236,150,160,.55),rgba(236,150,160,.18) 55%,rgba(236,150,160,0));filter:blur(7px);animation:gl 2.6s ease-in-out infinite}
-.glow::after{content:"";position:absolute;inset:6% 5%;border-radius:6px;background:rgba(240,165,172,.3);filter:blur(4px);animation:gl 2.6s ease-in-out infinite}
-@keyframes gl{0%,100%{opacity:.4}50%{opacity:1}}
+.glow::before{content:"";position:absolute;inset:-120% -65%;border-radius:50%;background:radial-gradient(closest-side,rgba(255,255,255,1),rgba(255,255,255,.88) 40%,rgba(255,255,255,0));filter:blur(6px);animation:gl 2.4s ease-in-out infinite}
+.glow::after{content:"";position:absolute;inset:6% 5%;border-radius:5px;background:#fff;box-shadow:0 0 0 1px rgba(0,0,0,.22),0 0 16px 6px rgba(255,255,255,1);animation:gs 2.4s ease-in-out infinite}
+@keyframes gl{0%,100%{opacity:.55;transform:scale(.94)}50%{opacity:1;transform:scale(1.06)}}
+@keyframes gs{0%,100%{opacity:.75}50%{opacity:1}}
 #vd{position:fixed;inset:0;z-index:10;background:#000;display:grid;place-items:center;opacity:0;pointer-events:none;transition:opacity .9s;cursor:pointer}
 #vd.on{opacity:1;pointer-events:auto}
 #vv{width:clamp(260px,40vw,640px);max-width:86vw;height:auto;display:block}
@@ -80,7 +86,15 @@ body{margin:0;background:var(--bg) radial-gradient(120% 90% at 30% 20%,#1b1b1d 0
 
 <script>
 {
-const PW=306,PH=360,T=1.2;
+// U: size of the book's units (?k=2 for a larger layout; off by default)
+const U=(()=>{const q=+new URLSearchParams(location.search).get('k');if(q>0)return q;
+  return 1})();
+const PW=306*U,PH=360*U,T=1.2*U;
+if(U>1){const st=document.createElement('style');st.textContent=`.st{height:${PH}px!important}.pn{width:${PW}px!important;height:${PH}px!important}
+#book{transform-origin:${-PW/2}px ${PH/2}px!important}#persp{perspective:${2600*U}px!important}
+.floor{border-radius:${4*U}px!important;box-shadow:0 ${30*U}px ${80*U}px ${10*U}px rgba(0,0,0,.65),0 ${6*U}px ${16*U}px rgba(0,0,0,.5)!important;transform:translateZ(${-60*U}px)!important}
+.pn>.f{box-shadow:0 0 0 ${.5*U}px rgba(0,0,0,.18)!important}.glow::before{filter:blur(${6*U}px)!important}`;document.body.append(st)}
+const CULL=U>1||new URLSearchParams(location.search).has('c');
 const L=[["cover","p1"],["p2","p3"],["p4","p5"],["p6","p7"],["p8","p9"],["p10","p11"],["p12","p13"],["p14","p15"],
  ["p16","blank"],["o2","o3"],["o4","o5"],["o6","o7"],["o8","o9"],["o10","back"]];
 const ACC=8,LAST=L.length-1,TH=L.map((_,i)=>i==0||i==LAST?2:i==ACC?18:1);
@@ -133,11 +147,11 @@ const R=Math.PI/180;
 function draw(){
   book.style.transform=val.BF?`rotateY(${-val.BF}deg)`:'';
   let shR=0,shL=0;
-  const k=leaves.reduce((a,_,i)=>a+val['L'+i],0),pa=val['L'+ACC],G=.12,AT=SPEC.length*T;
+  const k=leaves.reduce((a,_,i)=>a+val['L'+i],0),pa=val['L'+ACC],G=.12*U,AT=SPEC.length*T;
   leaves.forEach((lf,i)=>{const p=val['L'+i],th=180*p;
     const slid=i==ACC+1?val.O2X/(6*PW):0;
-    const zR=-G*(i-k)-(i>ACC?(AT+2)*(1-pa)*(1-slid):0);
-    const zL=-G*(k-1-i)-(i<ACC?(AT+3)*pa:0)-(i==ACC?AT:0);
+    const zR=-G*(i-k)-(i>ACC?(AT+2*U)*(1-pa)*(1-slid):0);
+    const zL=-G*(k-1-i)-(i<ACC?(AT+3*U)*pa:0)-(i==ACC?AT:0);
     const z=zR+(zL-zR)*p;
     const A=lf.amp*Math.sin(Math.PI*p)*Math.cos(Math.PI*p);
     if(p>0&&p<1){const s=Math.sin(Math.PI*p);if(p<.5)shR=Math.max(shR,s);else shL=Math.max(shL,s)}
@@ -150,6 +164,7 @@ function draw(){
   const rI=leaves.findIndex((_,i)=>val['L'+i]==0),lI=(()=>{let k=-1;leaves.forEach((_,i)=>{if(val['L'+i]==1)k=i});return k})();
   if(rI>=0)leaves[rI].st.forEach((s,j)=>{s.f.sh.style.opacity=shR*.32*(1-.55*(j+.5)/leaves[rI].K)});
   if(lI>=0)leaves[lI].st.forEach((s,j)=>{s.b.sh.style.opacity=shL*.32*(1-.55*(j+.5)/leaves[lI].K)});
+  if(CULL)leaves.forEach((lf,i)=>{const p=val['L'+i];lf.root.style.visibility=(val.BF||i==rI||i==lI||(p>0&&p<1))?'':'hidden'});
   for(const k in PN){const q=PN[k],a=val[k],s=q.s,d=q.d;
     const r=q.edge=="r"?`rotateY(${-s*a}deg)`:q.edge=="t"?`rotateX(${-s*a}deg)`:`rotateX(${s*a}deg)`;
     q.e.style.transform=`translateZ(${s*d/2}px) ${r} translateZ(${-s*d/2}px)`;
@@ -165,7 +180,7 @@ function box(){
   if(n==ACC&&open){const any=cols.some(c=>c>0);
     if(adv)return[5*PW,0,7*PW,PH];
     if(focus)return[PW,-PH,5*PW,2*PH];
-    return any?[-PW,-PH,7*PW,2*PH]:[-PW,-40,7*PW,PH+80]}
+    return any?[-PW,-PH,7*PW,2*PH]:[-PW,-40*U,7*PW,PH+80*U]}
   if(PORT())return side=='L'?[-PW,0,0,PH]:[0,0,PW,PH];
   return[-PW,0,PW,PH]}
 function frame(stop){
@@ -186,7 +201,10 @@ function setCol(i,v){const o=cols[i];if(o==v)return;cols[i]=v;if(open)focus=true
   if(v>o){if(o<1)tween(D,0,1100,0,sine,0);if(v==2)tween(U,0,1100,o<1?650:0,sine,0)}
   else{if(o==2)tween(U,180,1000,0,sine,0);if(v==0)tween(D,180,1000,o==2?600:0,sine,0)}}
 async function openAcc(){if(open)return;open=true;si=0;focus=false;seenW=false;busy++;frame();updIcon();
-  ZIG.forEach((k,j)=>tween(k,0,1200,j*230,sine,0));await wait(1200+5*230);busy--}
+  ZIG.forEach((k,j)=>tween(k,0,1200,j*230,sine,0));await wait(1200+5*230);busy--;
+  if(!hinted){hinted=true;await wait(250);const pk=open&&cols[1]==0&&!act.has('D2');if(pk)tween('D2',150,520,0,sine,0);
+    await wait(600);if(pk&&cols[1]==0)tween('D2',180,650,0,sine,0);if(open){nx.classList.remove('hint');void nx.offsetWidth;nx.classList.add('hint')}}}
+let hinted=false;
 async function closeAcc(direct){if(!open)return;busy++;let t=0,end=0;const FD=820,ST=140;
   for(let i=3;i>=0;i--)if(cols[i]==2){tween("U"+(i+1),180,FD,t,sine,0);end=t+FD;t+=ST}
   if(end)t=end-380;
@@ -223,7 +241,7 @@ async function go(d){if(busy)return;if(d>0&&n==ACC&&open){advance();return}const
   if(n==ACC&&open)await closeAcc(true);
   if(PORT()){const i=d>0?n:n-1;act.delete('L'+i);val['L'+i]=d>0?1:0;side=d>0?'L':'R';n=t;draw();frame('now');flash();return}
   busy++;const i=d>0?n:n-1;side=d>0?'L':'R';tween('L'+i,d>0?1:0,600);n=t;frame(true);await wait(640);busy--}
-const SETS=[null,[0,0,1,0],[1,2,0,1],[2,2,2,2]];let seenW=false;let si=0;
+const SETS=[[0,1,0,1],[2,0,1,2],[2,2,2,2]];   // ABAB, WABW, all open (0=A 1=B 2=W)let seenW=false;let si=0;
 function rnd(){if(si>=SETS.length){advance();return}focus=true;const c=SETS[si];si++;
   if(!c){frame();return}
   c.forEach((v,i)=>setTimeout(()=>setCol(i,v),i*170));updIcon()}
@@ -263,7 +281,7 @@ ex.addEventListener('wheel',e=>{e.preventDefault();eZoom(es*Math.exp(-e.deltaY*.
 let rotT=0;const rot=document.getElementById('rot');
 function rotHint(){clearTimeout(rotT);const show=open&&n==ACC&&innerHeight>innerWidth;rot.classList.toggle('on',show);
   if(show)rotT=setTimeout(()=>rot.classList.remove('on'),4200)}
-function updIcon(){zi.classList.toggle('on',n==ACC&&open);rotHint();updGlow()}
+function updIcon(){zi.classList.toggle('on',n==ACC&&open);nx.classList.toggle('on',n==ACC&&open);rotHint();updGlow()}
 const glow=book.querySelector('.glow'),vd=document.getElementById('vd'),vv=document.getElementById('vv');
 function updGlow(){const on=open&&n==ACC&&cols.every(c=>c==2)&&!adv;
   let end=0;const now=performance.now();for(const [k,a] of act)if(/^[UD]\d$/.test(k))end=Math.max(end,a.t0+a.dur-now);
@@ -273,6 +291,7 @@ function stopVid(){vd.classList.remove('on');setTimeout(()=>vv.pause(),900)}
 vd.onclick=e=>{e.stopPropagation();stopVid()};vv.addEventListener('ended',stopVid);
 addEventListener('keydown',e=>{if(e.key=="Escape"&&vd.classList.contains('on'))stopVid()});
 zi.onclick=e=>{e.stopPropagation();explore()};
+const nx=document.getElementById('nx');nx.onclick=e=>{e.stopPropagation();if(!busy)advance()};
 function wimPoint(e){const a=P.U1.getBoundingClientRect(),b=P.D4.getBoundingClientRect();
   return[(e.clientX-a.left)/(b.right-a.left),(e.clientY-a.top)/(b.bottom-a.top)]}
 
@@ -282,8 +301,8 @@ document.getElementById('view').onclick=e=>{
   if(busy)return;const p=e.target.closest('.pn'),st=e.target.closest('.st');
   const lf=st&&leaves.find(l=>l.root==st||l.root.contains(st));
   if(n==ACC&&open){
-    if(p&&p.dataset.col!="R"&&cols.every(c=>c==2)){explore(...wimPoint(e));return}   // whole Wimmelbild open: click = explore here
-    if(p&&p.dataset.col!="R"){const i=+p.dataset.col;setCol(i,(cols[i]+1)%3);return}
+    if(!cols.every(c=>c==2)){rnd();return}   // until everything is open, any click steps through the set combinations
+    if(p&&p.dataset.col!="R"){explore(...wimPoint(e));return}   // whole Wimmelbild open: click = explore here
     if(p){go(1);return}
     if(lf==leaves[ACC]){closeAcc();return}
     if(lf){go(-1);return}
